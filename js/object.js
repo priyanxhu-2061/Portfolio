@@ -10,16 +10,19 @@ import {
 } from 'three';
 
 const TAU = Math.PI * 2;
+const SPIN = 0.5;                                              // radians per second: one turn in about 13 s
 
+/* The tightest bend has a radius of about 0.55. Keep the band's half-width (below) under that,
+   or it folds into itself and shows creases. */
 class Loop extends Curve {
   getPoint(u, out = new Vector3()) {
     const a = u * TAU;
     const r = 1 + 0.26 * Math.cos(2 * a + 0.5);
     return out.set(
-      r * Math.cos(a) + 0.1 * Math.sin(3 * a),
+      r * Math.cos(a) + 0.05 * Math.sin(3 * a),
       r * Math.sin(a) * 0.95,
-      0.5 * Math.sin(2 * a) + 0.1 * Math.cos(3 * a),
-    );
+      0.42 * Math.sin(2 * a),
+    ).multiplyScalar(1.12);
   }
 }
 
@@ -33,8 +36,8 @@ function bandGeometry(along = 420, around = 64) {
     const u = i / along;
     curve.getPointAt(u, p);
     const turn = u * Math.PI * 3;                            // three half-turns
-    const wide = 0.4 + 0.11 * Math.sin(u * TAU + 0.8);
-    const thin = 0.19 + 0.05 * Math.cos(u * TAU * 2);
+    const wide = 0.36 + 0.1 * Math.sin(u * TAU + 0.8);
+    const thin = 0.18 + 0.045 * Math.cos(u * TAU * 2);
     const n = normals[i], b = binormals[i];
     for (let j = 0; j < around; j++) {
       const v = (j / around) * TAU;
@@ -172,12 +175,11 @@ export function start({ reduced }) {
   let last = performance.now();
   let idle = 0;
   let age = 0;
-  let frame = 0;
 
   function draw(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    if (!reduced) idle += dt * 0.12;
+    idle += dt * SPIN * (reduced ? 0.6 : 1);                    // always turning, gentler with reduced motion
     age += dt;
     // Opening: after the photo lands, spin up from nothing with a slight overshoot.
     const g = reduced ? 1 : clamp01((age - 0.9) / 1.3) - 1;
@@ -193,16 +195,9 @@ export function start({ reduced }) {
     renderer.render(scene, camera);
   }
 
-  const loop = (now) => { draw(now); frame = requestAnimationFrame(loop); };
-  const redraw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
+  const loop = (now) => { draw(now); requestAnimationFrame(loop); };
 
   resize();
-  addEventListener('resize', () => { resize(); if (reduced) redraw(); });
-  if (reduced) {
-    addEventListener('scroll', redraw, { passive: true });
-    addEventListener('load', redraw);
-    redraw();
-  } else {
-    frame = requestAnimationFrame(loop);
-  }
+  addEventListener('resize', resize);
+  requestAnimationFrame(loop);
 }
