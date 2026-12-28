@@ -107,7 +107,7 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smooth = (t) => t * t * (3 - 2 * t);
 const mix = (a, b, t) => a + (b - a) * t;
 
-export function start({ reduced }) {
+export function start() {
   const canvas = document.getElementById('object');
   const renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -174,24 +174,24 @@ export function start({ reduced }) {
   let turn = scrollY;
   let last = performance.now();
   let idle = 0;
-  let age = 0;
+  let born = 0;
 
   function draw(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    idle += dt * SPIN * (reduced ? 0.6 : 1);                    // always turning, gentler with reduced motion
-    age += dt;
+    idle += dt * SPIN;
+    born ||= now;
     // Opening: after the photo lands, spin up from nothing with a slight overshoot.
-    const g = reduced ? 1 : clamp01((age - 0.9) / 1.3) - 1;
-    const grow = reduced ? 1 : 1 + 2.2 * g ** 3 + 1.2 * g ** 2;
-    turn = reduced ? 0 : mix(turn, scrollY, 1 - Math.exp(-dt * 7));
+    const g = clamp01(((now - born) / 1000 - 0.9) / 1.3) - 1;
+    const grow = 1 + 2.2 * g ** 3 + 1.2 * g ** 2;
+    turn = mix(turn, scrollY, 1 - Math.exp(-dt * 7));
 
     const s = target();
     const unit = worldH / H;
     holder.position.set((s.x - W / 2) * unit, (H / 2 - s.y) * unit, 0);
     holder.scale.setScalar(Math.max(0.0001, (s.size * grow * unit) / diameter));
     const spin = turn / Math.max(H, 1);
-    mesh.rotation.set(0.35 + spin * 0.55, 0.5 + spin * 1.25 + idle - (reduced ? 0 : 3 * g * g), spin * 0.3);
+    mesh.rotation.set(0.35 + spin * 0.55, 0.5 + spin * 1.25 + idle - 3 * g * g, spin * 0.3);
     renderer.render(scene, camera);
   }
 
