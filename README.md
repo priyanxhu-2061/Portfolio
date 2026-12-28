@@ -40,6 +40,9 @@ the scripts (and the 3D object) without a local server. `npx serve` or the VS Co
 | Hero photo | replace `assets/me.jpg`, then run `tools/cutout.py` (instructions are inside the file) |
 | Contact form | the Formspree address in the form's `action` in `index.html` |
 
+After changing the CSS or JavaScript, raise the `?v=` number in `index.html` (and next to `object.js` in
+`js/main.js`) so returning visitors get the new files straight away.
+
 ## Author
 
 Priyanshu Verma, [@priyanxhu-2061](https://github.com/priyanxhu-2061)

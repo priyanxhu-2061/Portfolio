@@ -103,4 +103,4 @@ form.addEventListener('submit', async (e) => {
 });
 
 /* The 3D object is decoration: if WebGL is missing, the page works without it. */
-import('./object.js').then((m) => m.start({ reduced })).catch((err) => console.warn('3D object not shown:', err));
+import('./object.js?v=2').then((m) => m.start({ reduced })).catch((err) => console.warn('3D object not shown:', err));
