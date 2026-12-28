@@ -40,6 +40,10 @@ the scripts (and the 3D object) without a local server. `npx serve` or the VS Co
 | Hero photo | replace `assets/me.jpg`, then run `tools/cutout.py` (instructions are inside the file) |
 | Contact form | the Formspree address in the form's `action` in `index.html` |
 
+## Author
+
+Priyanshu Verma, [@priyanxhu-2061](https://github.com/priyanxhu-2061)
+
 ## Third-party files
 
 three.js (a bundle of the parts used) and Lenis are in `vendor/`; Inter Tight, Instrument Serif and

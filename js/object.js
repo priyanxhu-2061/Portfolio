@@ -99,6 +99,7 @@ function studio(renderer) {
   return env;
 }
 
+const sectionOf = (el) => el.closest('section');
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const smooth = (t) => t * t * (3 - 2 * t);
 const mix = (a, b, t) => a + (b - a) * t;
@@ -121,7 +122,9 @@ export function start({ reduced }) {
   const diameter = geometry.boundingSphere.radius * 2;
 
   const stages = [...document.querySelectorAll('.stage')];
-  const sections = stages.map((s) => s.closest('section'));
+  const heroNext = document.querySelector('.stage-next');
+  const hero = sectionOf(stages[0]);
+  const sections = stages.map(sectionOf);
   let W = 0, H = 0, worldH = 0;
 
   function resize() {
@@ -143,15 +146,23 @@ export function start({ reduced }) {
   function target() {
     let i = 0, t = 0;
     for (let k = 1; k < sections.length; k++) {
-      const p = clamp01((H - sections[k].getBoundingClientRect().top) / (H * 0.8));
+      const wait = k === 1 ? 0.35 : 0;                          // leave the hero line readable first
+      const p = clamp01((H * (1 - wait) - sections[k].getBoundingClientRect().top) / (H * (0.8 - wait)));
       if (p > 0) { i = k - 1; t = p; }
     }
-    const a = box(stages[i]);
+    let a = box(stages[i]);
+    if (i === 0) {                                             // inside the pinned hero: come forward
+      const n = box(heroNext);
+      const p = smooth(Number(hero.style.getPropertyValue('--p')) || 0);
+      a = { x: mix(a.x, n.x, p), y: mix(a.y, n.y, p), size: mix(a.size, n.size, p), bottom: n.bottom };
+    }
     const b = box(stages[Math.min(i + 1, stages.length - 1)]);
     // If the object had already scrolled out of view, let it ride in with the next
     // section instead of crossing the text in between.
     const travelled = H - sections[Math.min(i + 1, sections.length - 1)].getBoundingClientRect().top;
     if (t > 0 && a.bottom + travelled < H * 0.15) return b;
+    // On phones the About text fills the screen, so do the same between hero and About.
+    if (i === 0 && W <= 900) return a.bottom < 0 ? b : a;
     const e = smooth(t);
     const dip = W > 900 ? 0.35 : 0.7;                          // smaller on phones, where it passes text
     return { x: mix(a.x, b.x, e), y: mix(a.y, b.y, e), size: mix(a.size, b.size, e) * (1 - dip * Math.sin(Math.PI * e)) };
@@ -160,20 +171,25 @@ export function start({ reduced }) {
   let turn = scrollY;
   let last = performance.now();
   let idle = 0;
+  let age = 0;
   let frame = 0;
 
   function draw(now) {
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
     if (!reduced) idle += dt * 0.12;
+    age += dt;
+    // Opening: after the photo lands, spin up from nothing with a slight overshoot.
+    const g = reduced ? 1 : clamp01((age - 0.9) / 1.3) - 1;
+    const grow = reduced ? 1 : 1 + 2.2 * g ** 3 + 1.2 * g ** 2;
     turn = reduced ? 0 : mix(turn, scrollY, 1 - Math.exp(-dt * 7));
 
     const s = target();
     const unit = worldH / H;
     holder.position.set((s.x - W / 2) * unit, (H / 2 - s.y) * unit, 0);
-    holder.scale.setScalar(Math.max(0.0001, (s.size * unit) / diameter));
+    holder.scale.setScalar(Math.max(0.0001, (s.size * grow * unit) / diameter));
     const spin = turn / Math.max(H, 1);
-    mesh.rotation.set(0.35 + spin * 0.55, 0.5 + spin * 1.25 + idle, spin * 0.3);
+    mesh.rotation.set(0.35 + spin * 0.55, 0.5 + spin * 1.25 + idle - (reduced ? 0 : 3 * g * g), spin * 0.3);
     renderer.render(scene, camera);
   }
 

@@ -12,6 +12,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/me-cutout.webp" as="image">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="stylesheet" href="css/style.css">
   <script type="importmap">{ "imports": { "three": "./vendor/three.min.js", "lenis": "./vendor/lenis.mjs" } }</script>
   <script type="module" src="js/main.js"></script>
@@ -36,19 +37,23 @@
 
   <main id="main">
     <section class="hero dark" id="home">
-      <h1 class="name"><span>Priyanshu</span> <span>Verma</span></h1>
-      <div class="stage"></div>
-      <img class="me" src="assets/me-cutout.webp" width="643" height="1078" alt="Priyanshu Verma in sunglasses and a striped shirt, looking over his shoulder" fetchpriority="high">
-      <div class="tagline">
-        <p class="label">Hello, it’s me</p>
-        <p class="role">Computer Engineering Student</p>
-        <p>I have interests like web development, Python, and data engineering.</p>
+      <div class="pin">
+        <h1 class="name"><span><b>Priyanshu</b></span> <span><b>Verma</b></span></h1>
+        <div class="stage"></div>
+        <div class="stage-next"></div>
+        <img class="me" src="assets/me-cutout.webp" width="643" height="1078" alt="Priyanshu Verma in sunglasses and a striped shirt, looking over his shoulder" fetchpriority="high">
+        <div class="tagline">
+          <p class="label">Hello, it’s me</p>
+          <p class="role">Computer Engineering Student</p>
+          <p>I have interests like web development, Python, and data engineering.</p>
+        </div>
+        <div class="hero-links">
+          <a href="#contact">Contact me</a>
+          <a href="https://github.com/priyanxhu-2061" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/priyanshu-verma-517398262" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
       </div>
-      <div class="hero-links">
-        <a href="#contact">Contact me</a>
-        <a href="https://github.com/priyanxhu-2061" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://www.linkedin.com/in/priyanshu-verma-517398262" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
+      <p class="line">Focused on growth, innovation, and practical problem-solving through technology.</p>
     </section>
 
     <section class="about" id="about">
@@ -60,7 +65,6 @@
             <h3 class="label">Who am I?</h3>
             <div>
               <p>I have experience in web development and intermediate Python skills. I’m focused on building projects and expanding my technical expertise.</p>
-              <p class="quote">Focused on growth, innovation, and practical problem-solving through technology.</p>
             </div>
           </div>
         </div>
