@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Priyanshu Verma | Portfolio</title>
+  <meta name="description" content="Priyanshu Verma, Computer Engineering student interested in web development, Python and data engineering.">
+  <meta name="theme-color" content="#0e0e0d">
+  <meta property="og:title" content="Priyanshu Verma | Portfolio">
+  <meta property="og:description" content="Computer Engineering student interested in web development, Python and data engineering.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/me-cutout.webp" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.min.js", "lenis": "./vendor/lenis.mjs" } }</script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <a class="top-name" href="#home">Priyanshu Verma</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </header>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- The 3D object is drawn here. It follows the empty .stage boxes in each section. -->
+  <canvas id="object" aria-hidden="true"></canvas>
+
+  <main id="main">
+    <section class="hero dark" id="home">
+      <h1 class="name"><span>Priyanshu</span> <span>Verma</span></h1>
+      <div class="stage"></div>
+      <img class="me" src="assets/me-cutout.webp" width="643" height="1078" alt="Priyanshu Verma in sunglasses and a striped shirt, looking over his shoulder" fetchpriority="high">
+      <div class="tagline">
+        <p class="label">Hello, it’s me</p>
+        <p class="role">Computer Engineering Student</p>
+        <p>I have interests like web development, Python, and data engineering.</p>
+      </div>
+      <div class="hero-links">
+        <a href="#contact">Contact me</a>
+        <a href="https://github.com/priyanxhu-2061" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/priyanshu-verma-517398262" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="about-text">
+          <h2 class="label">About me</h2>
+          <p class="statement">Hi! I am Priyanshu Verma&nbsp;— a Computer Engineering undergraduate with a strong passion for emerging technologies.</p>
+          <div class="about-cols">
+            <h3 class="label">Who am I?</h3>
+            <div>
+              <p>I have experience in web development and intermediate Python skills. I’m focused on building projects and expanding my technical expertise.</p>
+              <p class="quote">Focused on growth, innovation, and practical problem-solving through technology.</p>
+            </div>
+          </div>
+        </div>
+        <div class="stage"></div>
+        <ul class="fields" aria-label="Areas I work in">
+          <li>Web</li>
+          <li>Data Science</li>
+          <li>Machine Learning</li>
+          <li>Application</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="wrap split">
+        <div class="side">
+          <p class="label">My achievements</p>
+          <h2>My Skills</h2>
+          <div class="stage"></div>
+        </div>
+        <ul class="skill-list">
+          <li style="--v:.85"><span>C++</span><span class="pct">85%</span></li>
+          <li style="--v:.70"><span>Python</span><span class="pct">70%</span></li>
+          <li style="--v:.75"><span>HTML</span><span class="pct">75%</span></li>
+          <li style="--v:.50"><span>CSS</span><span class="pct">50%</span></li>
+          <li style="--v:.70"><span>Machine Learning</span><span class="pct">70%</span></li>
+          <li style="--v:.85"><span>Data Science</span><span class="pct">85%</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="projects dark" id="projects">
+      <div class="wrap split">
+        <div class="side">
+          <p class="label">Selected work</p>
+          <h2>Projects</h2>
+          <div class="stage"></div>
+        </div>
+        <div>
+          <ol class="project-list">
+            <li>
+              <h3><a href="https://github.com/priyanxhu-2061/PharmChain" target="_blank" rel="noopener">MediShield</a></h3>
+              <p>A university project that traces medicine packs on Hyperledger Fabric, from manufacturer to pharmacy. Buyers scan a label to check a pack, and rules with an anomaly score flag possible copies.</p>
+              <p class="label">TypeScript, Hyperledger Fabric, PostgreSQL</p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/priyanxhu-2061/hybrid_video_recommendation" target="_blank" rel="noopener">Hybrid Video Recommendation</a></h3>
+              <p>A video recommender designed to blend content-based, collaborative and trending candidates, then re-rank and diversify them into one feed.</p>
+              <p class="label">Python, FastAPI, React</p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/priyanxhu-2061/SafeGate" target="_blank" rel="noopener">SafeGate</a></h3>
+              <p>A Claude Code plugin that checks every FastAPI route for missing login checks, input checks and rate limits, and looks for secrets written in code.</p>
+              <p class="label">Python, FastAPI</p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/priyanxhu-2061/PatchLab" target="_blank" rel="noopener">PatchLab</a></h3>
+              <p>Secure coding practice. It plants one realistic security bug in a copy of a small app, then coaches you to find it, fix it and prove the fix with tests.</p>
+              <p class="label">Python, FastAPI, pytest</p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/priyanxhu-2061/DataMap" target="_blank" rel="noopener">DataMap</a></h3>
+              <p>A browser extension that shows which companies a website shares your data with, and whether the site respects your choices.</p>
+              <p class="label">JavaScript, Chrome extension</p>
+            </li>
+            <li>
+              <h3><a href="https://priyanxhu-2061.github.io/KazeGame/" target="_blank" rel="noopener">Kaze Courier</a></h3>
+              <p>A small browser game. Kaze, a sky courier, rides a paper plane over the sunset clouds. Everything is drawn in code.</p>
+              <p class="label">JavaScript, <a href="https://github.com/priyanxhu-2061/KazeGame" target="_blank" rel="noopener">source code</a></p>
+            </li>
+          </ol>
+          <p class="more"><a href="https://github.com/priyanxhu-2061?tab=repositories" target="_blank" rel="noopener">More on GitHub</a> <a href="https://github.com/priyansu123verma-cloud/priyanshu_portfolio" target="_blank" rel="noopener">Previous portfolio</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="education" id="education">
+      <div class="wrap">
+        <div class="edu-head">
+          <div>
+            <p class="label">My academic background</p>
+            <h2>Education</h2>
+          </div>
+          <div class="stage"></div>
+        </div>
+        <ol class="edu-list">
+          <li>
+            <p class="label">2023 – Present</p>
+            <div>
+              <h3>Bachelor of Computer Engineering</h3>
+              <p class="place">National College of Engineering</p>
+            </div>
+            <p>Studying core computer science subjects including Data Structures, Algorithms, Database Systems, Machine Learning, and Web Technologies.</p>
+          </li>
+          <li>
+            <p class="label">2022 – 2023</p>
+            <div>
+              <h3>Higher Secondary Education (12th)</h3>
+              <p class="place">Model Higher Secondary School</p>
+            </div>
+            <p>Completed science stream with focus on Mathematics, Physics, and Computer Science.</p>
+          </li>
+          <li>
+            <p class="label">2021</p>
+            <div>
+              <h3>Secondary Education (SEE)</h3>
+              <p class="place">Shree Janta Secondary School</p>
+            </div>
+            <p>Built a strong academic foundation with emphasis on science and technology.</p>
+          </li>
+        </ol>
+        <dl class="stats">
+          <div><dt class="label">Cups of coffee</dt><dd>30</dd></div>
+          <div><dt class="label">Projects</dt><dd>10</dd></div>
+          <div><dt class="label">Clients</dt><dd>0</dd></div>
+          <div><dt class="label">Partners</dt><dd>1</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="contact dark" id="contact">
+      <div class="wrap">
+        <div class="contact-main">
+          <p class="label">Contact me</p>
+          <h2>Get in touch</h2>
+          <form class="contact-form" action="https://formspree.io/f/xqeevder" method="POST">
+            <label>Name <input type="text" name="name" autocomplete="name" required></label>
+            <label>Email <input type="email" name="email" autocomplete="email" required></label>
+            <label>Message <textarea name="message" rows="4" required></textarea></label>
+            <button type="submit">Send message</button>
+            <p class="form-status" role="status"></p>
+          </form>
+        </div>
+        <div class="stage"></div>
+        <ul class="socials">
+          <li><a href="https://github.com/priyanxhu-2061" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/priyanshu-verma-517398262" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://www.facebook.com/share/1CLEnkGQNc/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/priyanx_hu" target="_blank" rel="noopener">Instagram</a></li>
+        </ul>
+      </div>
+      <footer class="wrap label">© 2026 All rights reserved | Made by Priyanshu Verma</footer>
+    </section>
+  </main>
+</body>
+</html>
